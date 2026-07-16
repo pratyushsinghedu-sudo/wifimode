@@ -40,10 +40,16 @@ Clone the repository:
 git clone https://github.com/pratyushsinghedu-sudo/wifimode.git
 ```
 
-Enter the project directory:
+Go to the project directory:
 
 ```bash
 cd wifimode
+```
+
+Make the installer executable:
+
+```bash
+chmod +x install.sh
 ```
 
 Run the installer:
@@ -52,7 +58,7 @@ Run the installer:
 sudo ./install.sh
 ```
 
-After installation, launch the application from any terminal:
+After installation, launch the application:
 
 ```bash
 wifimode
