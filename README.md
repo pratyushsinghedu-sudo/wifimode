@@ -1,32 +1,62 @@
 # WiFi Mode Switcher
 
-A simple Python command-line utility for Kali Linux that simplifies switching a wireless interface between **Managed** and **Monitor** mode.
+A simple Python command-line utility for Kali Linux that provides an interactive interface for managing the operating mode of supported wireless interfaces.
 
-Instead of remembering multiple commands, this tool provides both an interactive menu and command-line options to perform the task.
+Instead of remembering multiple terminal commands, the tool offers an easy-to-use menu and command-line options to manage compatible wireless interfaces.
 
 ---
 
 ## Features
 
-- Interactive interface selection
-- Interactive mode selection
+- Interactive menu interface
 - Automatic wireless interface detection
-- Display interface status
-- Command-line mode support
-- Root privilege handling
+- Display current interface mode
+- Switch between supported interface modes
+- Command-line support
+- Automatic privilege handling
 - Input validation
 - Error handling
-- Mode change verification
+- Installation script included
 
 ---
 
 ## Requirements
 
-- Kali Linux (or another Linux distribution with compatible wireless tools)
+- Kali Linux (or Debian-based Linux)
 - Python 3
 - `iw`
 - `iproute2`
 - `sudo`
+
+The included installer automatically installs any required system packages.
+
+---
+
+## Installation
+
+Clone the repository:
+
+```bash
+git clone https://github.com/pratyushsinghedu-sudo/wifimode.git
+```
+
+Enter the project directory:
+
+```bash
+cd wifimode
+```
+
+Run the installer:
+
+```bash
+sudo ./install.sh
+```
+
+After installation, launch the application from any terminal:
+
+```bash
+wifimode
+```
 
 ---
 
@@ -35,79 +65,45 @@ Instead of remembering multiple commands, this tool provides both an interactive
 ### Interactive Mode
 
 ```bash
-sudo python3 wifimode.py
+wifimode
 ```
 
-The tool will:
+The application will:
 
 - Detect available wireless interfaces
-- Ask you to choose an interface
-- Ask which mode to switch to
-- Execute the required steps automatically
+- Display available interfaces
+- Allow interface selection
+- Allow mode selection
+- Apply the requested configuration
 
 ---
 
-### List Interfaces
+### List Available Interfaces
 
 ```bash
-python3 wifimode.py --list
+wifimode --list
 ```
 
 ---
 
-### Show Current Mode
+### Show Current Interface Mode
 
 ```bash
-python3 wifimode.py --status wlan0
+wifimode --status wlan0
 ```
 
 ---
 
-### Command Line Mode
+### Command-Line Mode
 
 ```bash
-sudo python3 wifimode.py wlan0 monitor
+wifimode wlan0 monitor
 ```
 
 or
 
 ```bash
-sudo python3 wifimode.py wlan0 managed
-```
-
----
-
-## Example
-
-```
-Available Interfaces
-
-1. wlan0
-2. wlan1
-
-Select interface: 1
-
-Choose mode
-
-1. Monitor
-2. Managed
-
-Selection: 1
-
-Current mode: managed
-
-Bringing wlan0 down...
-✓ Interface brought down
-
-Changing mode...
-✓ Mode changed
-
-Bringing wlan0 up...
-✓ Interface brought up
-
-Current mode: monitor
-
-✓ Successfully switched wlan0 to monitor mode.
+wifimode wlan0 managed
 ```
 
 ---
@@ -116,26 +112,41 @@ Current mode: monitor
 
 ```
 wifimode/
-│── wifimode.py
-│── README.md
-│── LICENSE
+├── wifimode.py
+├── install.sh
+├── README.md
+├── LICENSE
 └── .gitignore
+```
+
+---
+
+## Uninstall
+
+Remove the application using:
+
+```bash
+sudo rm -rf /opt/wifimode \
+/usr/local/bin/wifimode \
+/usr/share/applications/wifimode.desktop
 ```
 
 ---
 
 ## License
 
-This project is released under the MIT License.
+This project is licensed under the MIT License.
 
 ---
 
 ## Disclaimer
 
-This software is intended for educational purposes and for administration of wireless interfaces on systems you own or are explicitly authorized to manage. Users are responsible for complying with all applicable laws, regulations, and organizational policies.
+This project is intended for educational purposes and for administration of wireless interfaces on systems you own or are explicitly authorized to manage. Users are responsible for complying with all applicable laws, regulations, and organizational policies.
 
 ---
 
 ## Author
 
-Created by Pratyush Singh
+**Pratyush Singh**
+
+GitHub: https://github.com/pratyushsinghedu-sudo
